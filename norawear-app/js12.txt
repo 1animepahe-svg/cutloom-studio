@@ -1,0 +1,23 @@
+nd(v=>v.id===p.id);if(x)x.qty++;else s.cart.push({id:p.id,qty:1,size:s.size});count++});save('nw-cart',s.cart);render();toast(count?`${count} saved item${count===1?'':'s'} added to your bag`:'No saved items are in stock');return}
+ if(el.dataset.filter){if(s.page==='search')s.category=el.dataset.filter==='All'?'':el.dataset.filter;else s.filter=el.dataset.filter;render();return}
+ if(el.dataset.size){s.size=el.dataset.size;render();return}
+ if(el.dataset.searchTerm){const q=el.dataset.searchTerm;s.recents=[q,...s.recents.filter(x=>x!==q)].slice(0,5);save('nw-recents',s.recents);s.query=q;s.category='';render();return}
+ if(el.dataset.category){s.category=el.dataset.category;s.query=' ';s.query='';goto('search');s.category=el.dataset.category;render();return}
+ if(el.hasAttribute('data-clear-recents')){s.recents=[];save('nw-recents',s.recents);render();return}
+ if(el.hasAttribute('data-clear-filter')){s.filter='All';render();return}
+ if(el.hasAttribute('data-reset-search')){s.query='';s.category='';render();return}
+ if(el.dataset.qty){const x=s.cart.find(v=>v.id===el.dataset.qty);if(x){x.qty+=Number(el.dataset.delta);if(x.qty<=0)s.cart=s.cart.filter(v=>v!==x);save('nw-cart',s.cart);render()}return}
+ if(el.hasAttribute('data-reorder')){const x=P.find(p=>p.id==='jacket');add(x.id);return}
+ if(el.classList.contains('switch')){el.classList.toggle('on');return}
+ if(el.dataset.toast){toast(el.dataset.toast);return}
+});
+app.addEventListener('input',e=>{if(e.target.id==='search-input'){s.query=e.target.value;s.category='';const cursor=e.target.selectionStart;render();const next=document.getElementById('search-input');next?.focus();next?.setSelectionRange(cursor,cursor)}});
+app.addEventListener('submit',e=>{
+ const form=e.target.closest('form[data-form]');if(!form)return;e.preventDefault();const type=form.dataset.form,status=form.querySelector('[data-status]');
+ if(type==='profile'){if(status)status.textContent='Changes previewed in this demo session.';toast('Profile changes previewed');return}
+ if(type==='forgot'){s.page='reset';render();toast('Demo reset flow opened — no email sent');return}
+ if(type==='reset'){if(status)status.textContent='Password reset is not connected in this demo.';toast('No password was changed');return}
+ if(type==='login'){toast('Sign-in is not connected in this demo');return}
+ if(type==='support'){if(status)status.textContent='Message previewed. Nothing was sent.';toast('Demo message previewed');return}
+});
+app.addEventListener('keydown',e=>{i

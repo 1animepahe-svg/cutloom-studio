@@ -1,0 +1,17 @@
+will not be sent.</p></details></div><h2 class="section-title" style="margin:20px 0 12px">Contact support</h2><div class="form-card"><form data-form="support"><div class="field"><label>Your email</label><input type="email" placeholder="you@example.com" required></div><div class="field"><label>Message</label><textarea placeholder="How can we help?" required></textarea></div><p class="form-status" data-status></p><button class="primary-btn wide">SEND MESSAGE</button></form></div></main>`}
+const screens={home, wishlist, search, detail, account, 'edit-profile':editProfile, payments, addresses, orders, tracking, confirmation, cart, checkout, login, forgot, reset, menu, notifications, support};
+function render(){const fn=screens[s.page]||home;app.innerHTML=header()+fn()+nav()+'<div class="toast" id="toast" role="status"></div>';}
+let toastTimer;function toast(m){const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
+function goto(page){if(page===s.page)return;s.prev=s.page;s.page=page;render();window.scrollTo({top:0,behavior:'smooth'})}
+function add(id,qty=1){const p=get(id);if(!p.stock){toast('This item is currently sold out.');return}let x=s.cart.find(v=>v.id===id);if(x)x.qty+=qty;else s.cart.push({id,qty,size:s.size});save('nw-cart',s.cart);render();toast(`${p.name} added to your bag`)}
+function fav(id){if(s.favorites.includes(id))s.favorites=s.favorites.filter(x=>x!==id);else s.favorites.push(id);save('nw-favorites',s.favorites);render()}
+function setQuery(q){s.query=q;s.category='';render();const el=document.getElementById('search-input');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}
+render();
+app.addEventListener('click',e=>{
+ const el=e.target.closest('button,[data-page],[data-product],[data-fav],[data-add],[data-search-term],[data-category],[data-filter],[data-qty]');if(!el)return;
+ if(el.dataset.page){goto(el.dataset.page);return}
+ if(el.hasAttribute('data-back')){goto(s.page==='tracking'?'orders':s.page==='detail'?(s.prev==='search'?'search':'home'):s.prev||'account');return}
+ if(el.dataset.product){s.prev=s.page;s.product=el.dataset.product;goto('detail');return}
+ if(el.dataset.fav){e.stopPropagation();fav(el.dataset.fav);return}
+ if(el.dataset.add){add(el.dataset.add);return}
+ if(el.hasAttribute('data-add-all')){let count=0;P.filter(p=>s.favorites.includes(p.id)&&p.stock).forEach(p=>{const x=s.cart.fi
