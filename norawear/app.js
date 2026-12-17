@@ -1,0 +1,1 @@
+Promise.all([0,1,2,3,4,5].map(n=>fetch(`app-part${n}.txt`).then(r=>{if(!r.ok)throw Error("Missing app file");return r.text()}))).then(p=>(0,eval)(p.join(""))).catch(e=>{document.getElementById("app").textContent="Storefront could not load. Please refresh.";console.error(e)});
