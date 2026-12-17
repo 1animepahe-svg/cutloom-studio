@@ -1,0 +1,2 @@
+f(e.key==='Enter'&&e.target.matches('[data-product]')){s.prev=s.page;s.product=e.target.dataset.product;goto('detail')}});
+})();
