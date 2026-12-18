@@ -1,3 +1,3 @@
 # NORaWEAR
 
-Standalone storefront demo.
+Standalone dark storefront demo. No real payments or orders.
